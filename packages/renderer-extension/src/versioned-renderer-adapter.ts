@@ -10,6 +10,8 @@ import {
   type RendererHostRouting,
 } from "@codexhost/desktop-control/renderer-bindings";
 import { createRendererHostClients } from "./renderer-host-clients.js";
+import { mountRendererGroupChat } from "./renderer-group-chat.js";
+import groupChatCss from "./renderer-group-chat.css";
 import { installIdleReleasePreferenceSync } from "./renderer-idle-release-preference.js";
 import { installRendererHarnessPreferenceSync } from "./renderer-harness-preferences.js";
 import {
@@ -745,6 +747,18 @@ export function installCurrentRendererAdapter(): {
   const idleReleaseSync = installIdleReleasePreferenceSync(window);
   const preferencesSync = installRendererHarnessPreferenceSync(window);
   const clients = createRendererHostClients(() => window.__codexhostHostRoutingV1, window);
+  const disposeGroupChat =
+    window.top === window && document.body
+      ? mountRendererGroupChat({
+          mount: (node, parent) => parent.append(node),
+          request: async <T>(method: string, params: object): Promise<T> => {
+            const manager = window.__codexhostHostRoutingV1?.forHost("local")?.manager;
+            if (disposed || !manager) throw new Error("The local CodexHost is not connected");
+            return (await manager.sendRequest(method, params)) as T;
+          },
+          css: groupChatCss,
+        })
+      : undefined;
   const stopGroupSync = startAgentGroupSync(
     getSharedAgentGroupPreferenceStore(),
     () => (disposed ? null : clients.forHost("local")),
@@ -1054,6 +1068,7 @@ export function installCurrentRendererAdapter(): {
         ...[...selectedPolicies.values()].map((policy) => () => policy.select(null)),
         () => forkControl.dispose(),
         () => handoffControl.dispose(),
+        () => disposeGroupChat?.(),
         () => stopGroupSync(),
         () => clients.dispose(),
         () => usageSubscription.dispose(),

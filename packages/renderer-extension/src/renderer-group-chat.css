@@ -1,0 +1,202 @@
+.codexhost-group-chat-entry {
+  box-sizing: border-box;
+  width: calc(100% - 16px);
+  min-height: 32px;
+  flex: none;
+  margin: 2px 8px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 8px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.codexhost-group-chat-entry:hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.codexhost-group-chat {
+  --group-surface: var(--color-token-bg-primary, Canvas);
+  --group-text: var(--color-token-text-primary, CanvasText);
+  --group-subtle: color-mix(in srgb, var(--group-text) 6%, transparent);
+  --group-line: color-mix(in srgb, var(--group-text) 14%, transparent);
+  position: fixed;
+  inset: 0;
+  width: min(860px, calc(100vw - 36px));
+  height: min(620px, calc(100vh - 60px));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--group-line);
+  border-radius: 16px;
+  color: var(--group-text);
+  background: var(--group-surface);
+  box-shadow: 0 16px 54px #0003;
+}
+
+.codexhost-group-chat[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.codexhost-group-chat::backdrop {
+  background: #0005;
+}
+
+.codexhost-group-chat [hidden] {
+  display: none;
+}
+
+.codexhost-group-chat > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--group-line);
+}
+
+.codexhost-group-chat h2,
+.codexhost-group-chat h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.codexhost-group-chat .group-layout {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: clamp(118px, 26%, 214px) minmax(0, 1fr);
+}
+
+.codexhost-group-chat nav {
+  overflow: auto;
+  padding: 12px;
+  border-inline-end: 1px solid var(--group-line);
+}
+
+.codexhost-group-chat nav > button {
+  margin-inline-end: 4px;
+  margin-block-end: 8px;
+}
+
+.codexhost-group-chat button {
+  min-height: 30px;
+  padding: 4px 9px;
+  border: 0;
+  border-radius: 7px;
+  color: inherit;
+  background: var(--group-subtle);
+  font: inherit;
+  cursor: pointer;
+}
+
+.codexhost-group-chat button:hover,
+.codexhost-group-chat button[aria-current="true"],
+.codexhost-group-chat button[aria-pressed="true"] {
+  background: var(--group-line);
+}
+
+.codexhost-group-chat button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.codexhost-group-chat .group-list button {
+  display: block;
+  width: 100%;
+  margin-block: 3px;
+  overflow: hidden;
+  background: transparent;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: start;
+}
+
+.codexhost-group-chat .group-list button:hover,
+.codexhost-group-chat .group-list button[aria-current="true"] {
+  background: var(--group-subtle);
+}
+
+.codexhost-group-chat section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 16px 18px;
+  overflow: auto;
+}
+
+.codexhost-group-chat .group-messages {
+  flex: 1;
+  min-height: 32px;
+  overflow: auto;
+}
+
+.codexhost-group-chat article {
+  max-width: 54ch;
+  margin-block-end: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--group-subtle);
+}
+
+.codexhost-group-chat article p {
+  margin: 4px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.codexhost-group-chat .group-members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block-end: 8px;
+}
+
+.codexhost-group-chat textarea,
+.codexhost-group-chat .group-create > input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-block-end: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--group-line);
+  border-radius: 9px;
+  background: var(--group-surface);
+  color: inherit;
+  font: inherit;
+}
+
+.codexhost-group-chat .group-create fieldset {
+  max-height: 240px;
+  margin: 12px 0;
+  padding: 8px;
+  overflow: auto;
+  border: 1px solid var(--group-line);
+  border-radius: 8px;
+}
+
+.codexhost-group-chat .group-create label {
+  display: flex;
+  gap: 8px;
+  align-items: start;
+  padding-block: 5px;
+  overflow-wrap: anywhere;
+}
+
+.codexhost-group-chat .group-status {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.codexhost-group-chat .group-status:empty {
+  display: none;
+}

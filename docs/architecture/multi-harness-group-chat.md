@@ -46,4 +46,8 @@ Multi-Harness Group Chat lets users bring multiple independent native Threads—
 - **Sidebar integration**: A dedicated collapsible **Group Chats** (`群聊`) section sits between **Pinned** (`置顶`) and **Workspaces** (`工作区`) with a `+` New Group button. Pinned groups also appear in **Pinned**, and active groups appear in **Recent** sorted by `updatedAt` with stacked circular otter/harness avatars (`GroupAvatarStack`). Member native Threads remain untouched in their original sidebar sections and workspace folders.
 - **Direct jump navigation**: Clicking a member status pill in the Group Chat header or **View execution ↗** on a message jumps directly to that member's native Thread and displays a `← Back to Group` return pill in the conversation header.
 - **Composer controls**: Aligns with the restrained native Thread composer visual tokens and includes a name-first member-avatar quick-pick bar (`@name` chips + `@all`, hiding internal handles/IDs), inline `unmentionedPolicy` selector, `@` autocomplete, one-click message reply, and a top `Needs You` banner aggregating blocked member approvals/questions.
-- **Scope**: Codex Desktop native shell UI entry, saved team templates, shared task boards, and multi-worktree auto-merge are not included in v1.
+- **Scope**: Saved team templates, shared task boards, and multi-worktree auto-merge are outside the group chat scope.
+
+## Codex Desktop
+
+The **Group chats** sidebar button opens a room panel in Codex Desktop. It uses the local Host's existing group rooms, displays the latest 50 messages, and posts text with optional `@` targets. New rooms can attach recent local Threads. The panel refreshes the selected room while open. Use the Web UI for room settings, attachments, older history, and member management.
